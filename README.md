@@ -44,9 +44,9 @@ model = Spotiflow.from_pretrained("synth_3d") # or "smfish_3d"
 
 ## Running predictions
 
-### Imaris / zarr (CLI)
+### Imaris / zarr / large data (CLI)
 
-For `.ims` or `.zarr` files, use the `spotiflow-predict` CLI:
+For `.ims`/`.zarr` files as well as large TIFs, use the `spotiflow-predict` CLI:
 
 ```bash
 pixi run spotiflow-predict /YOUR/INPUT/FILE \
@@ -68,9 +68,9 @@ Key flags:
 
 Results files are written as `<image_stem>.csv`, with one row per spot (`z, y, x` coordinates). Run `pixi run spotiflow-predict --help` for the full list of options (probability threshold, etc.).
 
-### TIFF files (napari)
+### Smaller TIF files (napari)
 
-For `.tif` images, the easiest route is the interactive `napari-spotiflow` plugin:
+For `.tif` images/visual inspection, the easiest route is the interactive `napari-spotiflow` plugin:
 
 ```bash
 pixi run napari
