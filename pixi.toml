@@ -1,0 +1,19 @@
+[workspace]
+authors = ["Albert Dominguez Mantes <albert.dominguezmantes@epfl.ch>"]
+channels = ["conda-forge"]
+name = "spotiflow_handson"
+platforms = ["osx-arm64", "linux-64"]
+version = "0.1.0"
+
+[tasks]
+setup = "python -m ipykernel install --user --name spotiflow --display-name spotiflow"
+
+[dependencies]
+python = ">=3.11,<3.13"
+
+[pypi-dependencies]
+spotiflow = { version = ">=0.6.5", extras = ["ims"] }
+napari-spotiflow = "*"
+napari = { version = "*", extras = ["all"] }
+tifffile = "*"
+ipykernel = "*"

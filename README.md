@@ -18,8 +18,14 @@ Then, from the repository root, install the environment:
 pixi install
 ```
 
+and run the setup
+
+```bash
+pixi run setup
+```
+
 This pulls in `spotiflow`, the `napari-spotiflow` plugin, `napari`, and the readers for
-Imaris (`.ims`) and TIFF (`.tif`) files. Run any command below inside the environment by
+Imaris (`.ims`) and TIFF (`.tif`) files and installs the kernel so that you can use Notebooks. Run any command below inside the environment by
 prefixing it with `pixi run`, or drop into an activated shell with `pixi shell`.
 
 ## Pretrained 3D models
