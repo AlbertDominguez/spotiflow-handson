@@ -93,14 +93,18 @@ pixi run python visualize.py \
 
 ## Training your own model
 
-Training from scratch a model (without downsampled prediction, `--grid` argument):
-```bash
-pixi run spotiflow-train --crop-size 64 --crop-size-z 64 --is-3d true --smart-crop true --logger wandb --seed 42 -o /PATH/TO/OUTPUT --grid 1 --sigma 3
-```
+Especially for 3D, pre-trained models have not been trained on large datasets, so generalizability is not guaranteed. It's still recommended to give a go using one of the pre-trained models first. If predictions are _reasonable_, the best approach is to fine-tune the existing 3D model, namely `synth_3d` or `smfish_3d`:
 
-Fine-tuning an existing model:
 ```bash
 pixi run spotiflow-train --crop-size 64 --crop-size-z 64 --is-3d true --smart-crop true --logger wandb --seed 42 -o /PATH/TO/OUTPUT --sigma 3 --finetune-from synth_3d
 ```
 
 Note that fine-tuning does not allow changing the `--grid` argument, which is fixed to the value used for training the pretrained model (2 for all the currently available ones).
+
+If predictions are all over the place, it's probably better to train a model from scratch (without downsampled prediction, controlled by the `--grid` argument):
+```bash
+pixi run spotiflow-train --crop-size 64 --crop-size-z 64 --is-3d true --smart-crop true --logger wandb --seed 42 -o /PATH/TO/OUTPUT --grid 1 --sigma 3
+```
+
+`--sigma` controls the variance of the Gaussian kernel used to generate the heatmaps. If for the modality, spots are sparse and do not tend to cluster together, a larger sigma (3-5) will make convergence faster and avoid an imbalanced learning problem. On the other hand, for dense regimes, one should use a small sigma (1-3) to enable disentanglement of spots that are tightly clustered. For very dense regimes, training with `--grid 1` should boost performance at the cost of a ~8x slowdown.
+
