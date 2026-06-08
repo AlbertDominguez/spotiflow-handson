@@ -1,0 +1,3 @@
+[submodule "spotiflow"]
+	path = spotiflow
+	url = https://github.com/weigertlab/spotiflow
