@@ -30,10 +30,17 @@ prefixing it with `pixi run`, or drop into an activated shell with `pixi shell`.
 
 ## Pretrained 3D models
 
-Two pretrained 3D models are available and will be downloaded automatically on first use:
+Two pretrained 3D models are available and will be downloaded automatically when first used:
 
-- `synth_3d` — trained on synthetic 3D data.
-- `smfish_3d` — trained on 3D smFISH data.
+- `synth_3d`: trained on synthetic 3D data.
+- `smfish_3d`: trained on 3D smFISH data.
+
+A model can be loaded like this from the Python API:
+
+```python
+from spotiflow.model import Spotiflow
+model = Spotiflow.from_pretrained("synth_3d") # or "smfish_3d"
+```
 
 ## Running predictions
 
@@ -53,15 +60,13 @@ pixi run spotiflow-predict /YOUR/INPUT/FILE \
 
 Key flags:
 
-- `-pm/--pretrained-model` — which pretrained model to use (`synth_3d` or `smfish_3d`).
-- `--channels` — channel index to predict on (0-based). Omit to use all channels. Note that the models were trained on single-channel data. In order to predict on more than one channel, the command needs to be run separately for each channel.
-- `--zarr-component` — resolution component to run detection on (defaults to highest resolution available).
-- `--zarr-component-lowres` — lower-resolution component used only to estimate the normalization percentiles, which massively speeds up that step.
-- `--out-dir` — where the per-channel CSVs of detected spots are written.
+- `-pm/--pretrained-model`: which pretrained model to use (`synth_3d` or `smfish_3d`).
+- `--channels`: channel index to predict on (0-based). Omit to use all channels. Note that the models were trained on single-channel data. In order to predict on more than one channel, the command needs to be run separately for each channel.
+- `--zarr-component`: resolution component to run detection on (defaults to highest resolution available).
+- `--zarr-component-lowres`: lower-resolution component used only to estimate the normalization percentiles, which massively speeds up that step.
+- `--out-dir`: where the per-channel CSVs of detected spots are written.
 
-Results files are written as `<image_stem>.csv`, with one row per spot
-(`z, y, x` coordinates). Run `pixi run spotiflow-predict --help` for the full list of
-options (probability threshold, etc.).
+Results files are written as `<image_stem>.csv`, with one row per spot (`z, y, x` coordinates). Run `pixi run spotiflow-predict --help` for the full list of options (probability threshold, etc.).
 
 ### TIFF files (napari)
 
@@ -71,14 +76,11 @@ For `.tif` images, the easiest route is the interactive `napari-spotiflow` plugi
 pixi run napari
 ```
 
-Then open your image and launch the Spotiflow widget from
-`Plugins -> spotiflow`. Pick a 3D pretrained model, choose the channel, and run detection
-directly on the loaded image.
+Then open your image and launch the Spotiflow widget from `Plugins -> spotiflow`. Pick a 3D pretrained model, choose the channel, and run detection directly on the loaded image.
 
 ## Visualizing results
 
-`visualize.py` overlays detected spots on the original image in napari. It reads the CSVs
-produced above (matched by file name) and supports both `.ims` and `.tif` inputs:
+`visualize.py` overlays detected spots on the original image in napari. It reads the CSVs produced above (matched by file name) and supports both `.ims` and `.tif` inputs:
 
 ```bash
 pixi run python visualize.py \
